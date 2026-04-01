@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait! Your Order is Not Complete! | Chibi Coloring Book Creator Kit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F8F9FA;
+            color: #111111;
+            line-height: 1.6;
+            font-size: 24px;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            padding: 60px 80px;
+            box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Wait Header Section */
+        .wait-header {
+            background-color: #BB0A0A;
+            color: #FFFFFF;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .urgency-bar {
+            background-color: #FFFF00;
+            color: #000;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            line-height: 1.2;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .main-headline {
+            font-size: 56px;
+            font-weight: 900;
+            color: #BB0A0A;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-headline span {
+            color: #000000;
+        }
+
+        .sub-headline {
+            font-size: 36px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        p {
+            margin-bottom: 30px;
+        }
+
+        .text-red {
+            color: #BB0A0A;
+            font-weight: 700;
+        }
+
+        .text-highlight {
+            background-color: #FFFF00;
+            padding: 2px 5px;
+            font-weight: 700;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: 700;
+        }
+
+        /* Lists */
+        .check-list {
+            list-style: none;
+            margin: 40px auto;
+            max-width: 800px;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+            font-size: 26px;
+            line-height: 1.4;
+        }
+
+        .check-list li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #28a745;
+            font-weight: 900;
+            font-size: 28px;
+        }
+
+        /* Modules Grid */
+        .module-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .module-item {
+            background: #FFFFFF;
+            border: 1px solid #EEE;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-item:hover {
+            transform: translateY(-8px);
+            border-color: #BB0A0A;
+        }
+
+        .module-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .module-item h3 {
+            text-align: left;
+            color: #000;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .module-item p {
+            font-size: 18px;
+            margin-bottom: 0;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .module-number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 32px;
+            font-weight: 900;
+            color: #EEE;
+            z-index: 0;
+        }
+
+        /* Sections */
+        .section-box {
+            background-color: #FDFDFD;
+            border: 2px solid #EEEEEE;
+            padding: 45px;
+            margin: 55px 0;
+            border-radius: 12px;
+        }
+
+        .glow-box {
+            box-shadow: 0px 5px 35px rgba(187, 10, 10, 0.15);
+            border: 2px solid #BB0A0A;
+            padding: 50px 60px;
+            margin: 60px 0;
+            border-radius: 20px;
+            background-color: #FFFFFF;
+            position: relative;
+        }
+
+        .glow-box::after {
+            content: '✨ MOST POPULAR UPGRADE';
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #BB0A0A;
+            color: #FFF;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        /* Steps Visual */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 50px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step-bubble {
+            background: #F8F9FA;
+            border: 2px solid #EEE;
+            padding: 20px;
+            border-radius: 15px;
+            width: 18%;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .step-arrow {
+            font-size: 30px;
+            color: #BB0A0A;
+        }
+
+        /* Button */
+        .btn-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #FFE800, #FFB300);
+            color: #000000;
+            font-size: 36px;
+            font-weight: 900;
+            text-decoration: none;
+            padding: 20px 60px;
+            border-radius: 10px;
+            border: 2px solid #CC8800;
+            box-shadow: 0px 8px 0px #CC8800, 0px 15px 20px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.1s;
+        }
+
+        .btn:active {
+            transform: translateY(8px);
+            box-shadow: 0px 0px 0px #CC8800, 0px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .no-thanks {
+            display: block;
+            text-align: center;
+            color: #888;
+            text-decoration: underline;
+            margin-top: 25px;
+            font-size: 18px;
+        }
+
+        .signature {
+            font-size: 32px;
+            font-weight: 900;
+            color: #000;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 800px) {
+            .main-container {
+                padding: 30px 20px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-headline {
+                font-size: 38px;
+            }
+
+            .sub-headline {
+                font-size: 28px;
+            }
+
+            body {
+                font-size: 20px;
+            }
+
+            .step-bubble {
+                width: 45%;
+            }
+
+            .step-arrow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wait-header" style="position: sticky; top: 0; z-index: 1000; box-shadow: 0px 5px 15px rgba(0,0,0,0.2);">
+        ⚠️ One-Time Offer: Do NOT Close This Page!
+    </div>
+
+    <div class="urgency-bar">
+        Your order is NOT complete. This is a one-time opportunity to add the Creator Kit to your library.
+    </div>
+
+    <div class="main-container">
+
+        <h1 class="main-headline">
+            Chibi Coloring Book <br><span>Creator Kit</span>
+        </h1>
+
+        <p class="text-center bold" style="font-size: 32px; color: #BB0A0A; margin-bottom: 20px;">
+            Your Step-by-Step System to Create, Design & Publish Profitable Chibi Coloring Books on KDP
+        </p>
+
+        <div class="steps-container">
+            <div class="step-bubble">Idea</div>
+            <div class="step-arrow">→</div>
+            <div class="step-bubble">Pages</div>
+            <div class="step-arrow">→</div>
+            <div class="step-bubble">Cover</div>
+            <div class="step-arrow">→</div>
+            <div class="step-bubble">Publish</div>
+            <div class="step-arrow">→</div>
+            <div class="step-bubble">Sales</div>
+        </div>
+
+        <div class="glow-box">
+            <h2 class="sub-headline">You Don’t Need More Ideas… You Need a <span class="text-red">System</span></h2>
+            <p style="font-size: 26px; line-height: 1.5; margin-top: 20px;">
+                You’ve probably already seen hundreds of prompts, ideas, and tutorials. Cute chibi styles… trending
+                niches… <em>“easy money on KDP.”</em>
+            </p>
+            <p style="font-size: 26px; line-height: 1.5; font-weight: 700; margin-bottom: 0;">
+                But here’s the truth no one tells you: Most people never publish a single book.
+            </p>
+        </div>
+
+        <p class="text-center" style="font-size: 28px; font-weight: 700;">The Real Problem</p>
+
+        <p class="text-center">You start excited... You generate a few pages. You try different styles. You get
+            overwhelmed.</p>
+
+        <p class="text-center text-red bold" style="font-size: 32px;">And then… You stop.</p>
+
+        <p class="text-center">No finished book. No uploads. No sales.</p>
+
+        <hr style="margin: 60px 0; border: 1px solid #EEE;">
+
+        <h2 class="main-headline" style="font-size: 48px;">This Creator Kit <span style="color:#000;">Changes
+                That</span></h2>
+
+        <p class="text-center" style="font-size: 26px; max-width: 800px; margin: 0 auto 50px;">
+            This is not another collection of random prompts. <strong>This is your execution system.</strong> A simple,
+            clear path that shows you exactly:
+        </p>
+
+        <ul class="check-list">
+            <li><strong>What to create</strong> (finding the most profitable niches)</li>
+            <li><strong>How to create it</strong> (proven generation systems)</li>
+            <li><strong>How to make it look professional</strong> (formatting & covers)</li>
+            <li><strong>How to actually publish it</strong> (the KDP walkthrough)</li>
+        </ul>
+
+        <h2 class="sub-headline text-center text-red" style="margin-top: 60px;">What’s Inside This Creator Kit</h2>
+
+        <div class="module-grid">
+            <div class="module-item">
+                <span class="module-number">01</span>
+                <span class="module-icon">🔍</span>
+                <h3>Finding a Profitable Niche</h3>
+                <p>Learn how to spot the "hidden gem" niches where parents are actively searching for Chibi content.</p>
+            </div>
+            <div class="module-item">
+                <span class="module-number">02</span>
+                <span class="module-icon">🧠</span>
+                <h3>Chibi Page Creation System</h3>
+                <p>The technical workflow for generating consistent, high-quality coloring pages without the mess.</p>
+            </div>
+            <div class="module-item">
+                <span class="module-number">03</span>
+                <span class="module-icon">👤</span>
+                <h3>Character Consistency</h3>
+                <p>Made simple. Learn how to keep your Chibi characters looking identical across an entire book series.
+                </p>
+            </div>
+            <div class="module-item">
+                <span class="module-number">04</span>
+                <span class="module-icon">🎨</span>
+                <h3>Cover Design That Sells</h3>
+                <p>Create eye-popping covers that stand out on Amazon search results and grab clicks immediately.</p>
+            </div>
+            <div class="module-item">
+                <span class="module-number">05</span>
+                <span class="module-icon">📏</span>
+                <h3>Professional Formatting</h3>
+                <p>The "Easy Method" to format your interior so it passes KDP requirements every single time.</p>
+            </div>
+            <div class="module-item">
+                <span class="module-number">06</span>
+                <span class="module-icon">🚀</span>
+                <h3>KDP Publishing Walkthrough</h3>
+                <p>Follow along as we upload a finished book, set keywords, and click the "Publish" button.</p>
+            </div>
+            <div class="module-item" style="grid-column: 1 / -1;">
+                <span class="module-number">07</span>
+                <span class="module-icon">💰</span>
+                <h3>Getting Your First Sales</h3>
+                <p>Proven strategies to get your book in front of real buyers and start generating those first precious
+                    royalties.</p>
+            </div>
+        </div>
+
+        <!-- Bonus Section -->
+        <div class="section-box" style="background-color: #FFFAEC; border: 2px dashed #FFC107; text-align: center;">
+            <h2 class="text-red" style="font-size: 42px;">🎁 EXCLUSIVE BONUS</h2>
+            <h3 style="font-size: 32px; margin-bottom: 20px;">7-Day Coloring Book Challenge</h3>
+            <p style="font-size: 24px; line-height: 1.4;">
+                Stop overthinking and start doing. Follow our 7-day challenge to go from a blank canvas to a
+                <strong>completely published book</strong> in just one week.
+            </p>
+        </div>
+
+        <h2 class="main-headline" style="font-size: 42px; margin-top: 80px;">What Happens If You <span
+                class="text-red">Follow This</span></h2>
+
+        <div style="background-color: #F8F9FF; padding: 45px; border-radius: 20px; margin: 40px 0;">
+            <p style="font-size: 26px; margin-bottom: 20px; font-weight: 700;">By the end of this kit, you will have:
+            </p>
+            <ul class="check-list">
+                <li>✔ A complete coloring book</li>
+                <li>✔ A consistent chibi style</li>
+                <li>✔ A professional cover</li>
+                <li>✔ A fully formatted interior</li>
+                <li>✔ A published book on KDP</li>
+            </ul>
+        </div>
+
+        <p class="text-center" style="font-size: 30px; font-weight: 900; margin-top: 40px;">This Is Your Starting Point
+        </p>
+        <p class="text-center" style="font-size: 24px; color: #444;">
+            Your first book won’t be perfect. But it will be <span class="text-highlight">DONE</span>. And that’s what
+            separates creators from everyone else.
+        </p>
+
+        <p class="signature" style="text-align: right; margin-top: 60px;">– Maitri</p>
+
+        <!-- Pricing and Buy Button -->
+        <div class="glow-box"
+            style="background-color: #FFFFFF; border-color: #BB0A0A; text-align: center; padding: 60px 40px;">
+            <h2 style="font-size: 48px; color: #BB0A0A; margin-bottom: 10px;">Upgrade Your Order Now</h2>
+            <p style="font-size: 24px; color: #666; margin-bottom: 30px;">Get the Step-by-Step Creator Kit for a Special
+                Price...</p>
+
+            <p style="font-size: 24px; color: #888; text-decoration: line-through; margin-bottom: 10px;">Regular Value:
+                $97</p>
+            <p style="font-size: 82px; font-weight: 900; margin: 0 0 30px; color: #000;">
+                <span style="font-size: 40px; vertical-align: top; margin-right: -10px;">$</span>27
+            </p>
+
+            <div class="btn-container" style="margin-top: 20px;">
+                <a href="#buy_link" class="btn">YES! I Want This Kit</a>
+                <a href="oto1.html" class="no-thanks">No thanks, I'll figure out the publishing system on my own.</a>
+            </div>
+
+            <p class="guarantee-text" style="margin-top: 40px; font-size: 16px; color: #888;">✔ Secure Checkout •
+                Instant Digital Access • Professional Creator Training</p>
+        </div>
+
+    </div>
+
+    <!-- Footer Area -->
+    <div style="text-align: center; padding: 40px 20px; font-size: 16px; color: #888888; background-color: #F8F9FA;">
+        <a href="https://www.nextwiseai.com/privacy" style="color: #888888; margin: 0 15px; text-decoration: none;"
+            target="_blank">Privacy Policy</a> |
+        <a href="https://www.nextwiseai.com/disclaimer" style="color: #888888; margin: 0 15px; text-decoration: none;"
+            target="_blank">Disclaimer</a> |
+        <a href="https://www.nextwiseai.com/support" style="color: #888888; margin: 0 15px; text-decoration: none;"
+            target="_blank">Support</a>
+        <p style="margin-top: 15px;">&copy; 2024 NextWiseAI. All Rights Reserved.</p>
+        <script type="text/javascript" src="https://warriorplus.com/o2/disclaimer/lrk54r" defer></script>
+        <div class="wplus_spdisclaimer"></div>
+    </div>
+
+
+</body>
+
+</html>
